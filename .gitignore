@@ -1,0 +1,55 @@
+# dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# build output
+dist/
+build/
+coverage/
+.vercel/
+
+# local environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# editor / agent-local state (never publish agent instructions or sessions)
+.vscode/
+.idea/
+.opencode/
+.opencode.json
+.agents/
+.agent/
+.claude/
+.claude.json
+CLAUDE.md
+AGENTS.md
+AGENTS.local.md
+.freebuff/
+.cursor/
+.cursorrules
+.wrangler/
+.vercel/
+
+# test artifacts
+test-results/
+test-results-preview/
+test-results*/
+playwright-report/
+playwright/.cache/
+.tmp/
+screenshots/
+artifacts/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# local Cloudflare config; production values belong in CI secrets, not source
+.dev.vars
+.dev.vars.*
