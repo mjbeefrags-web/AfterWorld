@@ -7,7 +7,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
-  workers: process.env.CI ? 2 : undefined,
+  // WebGL-heavy scenes are measured reliably in one browser worker.
+  workers: 1,
   reporter: 'list',
   outputDir: 'test-results',
   use: {

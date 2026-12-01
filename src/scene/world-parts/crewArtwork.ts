@@ -13,8 +13,9 @@ export function makeCrewArtworkTexture(): THREE.CanvasTexture {
   ctx.fillRect(0, 0, size, size);
 
   const grad = ctx.createRadialGradient(size / 2, size / 2, size * 0.08, size / 2, size / 2, size * 0.72);
-  grad.addColorStop(0, 'rgba(208,122,69,0.16)');
-  grad.addColorStop(0.5, 'rgba(36,28,23,0.55)');
+  grad.addColorStop(0, 'rgba(199,217,120,0.18)');
+  grad.addColorStop(0.45, 'rgba(217,168,255,0.1)');
+  grad.addColorStop(0.7, 'rgba(36,28,23,0.55)');
   grad.addColorStop(1, 'rgba(9,8,10,0.92)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);

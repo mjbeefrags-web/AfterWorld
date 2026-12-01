@@ -1,6 +1,14 @@
 export type RoomId = 'monolith' | 'tidal' | 'circuit' | 'bloom';
 export type ActiveRoomId = RoomId | 'finale';
 
+export interface RoomDetails {
+  stack: string[];
+  architecture: string;
+  fullPicture: string;
+  puzzlePieces: string[];
+  scalingReadiness: string;
+}
+
 export interface Room {
   id: RoomId;
   number: string;
@@ -17,7 +25,22 @@ export interface Room {
   soundBase: number;
   /** Real destination for the project. Omitted while the project is still being made. */
   websiteUrl?: string;
+  /** Visible CTA label; defaults to "Visit website". */
+  websiteLabel?: string;
+  /** Optional premium exhibition details; no claims without source. */
+  details?: RoomDetails;
 }
+
+export const DEFAULT_ROOM_ID: RoomId = 'tidal';
+export const CREW_WEBSITE_URL = 'https://crewww-storefront.crewww-storefront.workers.dev/';
+
+export const CREWWW_ART_IMPROVEMENTS = [
+  'Slot 01 — original gold/bronze material pass',
+  'Slot 02 — original sacred-geometry reveal',
+  'Slot 03 — original psychedelic atmosphere',
+  'Slot 04 — original solar-system depth',
+  'Slot 05 — original CREWWW editorial detail',
+] as const;
 
 /**
  * Prototype narratives only. These are placeholders for real project content
@@ -27,12 +50,12 @@ export const rooms: Room[] = [
   {
     id: 'monolith',
     number: '01',
-    title: 'CREW',
-    subtitle: 'A monument for the crew',
+    title: 'CREWWW',
+    subtitle: 'A movement for the crew.',
     year: '2026',
     role: 'Concept · design · development',
     summary:
-      'A single monument on an empty plain for CREW. The first world establishes the rules of the journey: distance is time, scroll is the only way forward, and silence makes the scale legible. Original concept inspired by large-scale monumental sculpture; no protected assets. Real CREW project content is pending.',
+      'A premium clothing brand built for the next generation. More than fashion, a lifestyle, a community, a movement. Original surreal architecture; no protected assets or invented merchandise. Open the live CREWWW storefront from the room.',
     challenge:
       'Make an interface feel like a place without hiding the work behind spectacle. The entrance had to be memorable in ten seconds and still be skippable.',
     approach:
@@ -42,19 +65,28 @@ export const rooms: Room[] = [
     technologies: ['React', 'Three.js', 'Web Audio'],
     accents: ['#d07a45', '#8aa4b8'],
     soundBase: 55,
-    // Local CREWWW storefront for development only; never ship a localhost link publicly.
-    // A real production CREW HTTPS URL must be supplied explicitly before public content launch.
-    websiteUrl: import.meta.env.DEV ? 'http://127.0.0.1:8080/' : undefined,
+    // Real live CREWWW production storefront. Separate project; never modify or deploy CREWWW from here.
+    websiteUrl: CREW_WEBSITE_URL,
+    websiteLabel: 'Explore the experience',
+    details: {
+      stack: ['React 19', 'Vite 8', 'TypeScript', 'React Router 7', 'TanStack Query 5', 'Zustand 5', 'Zod 4', 'Tailwind 4', 'Three.js', 'Cloudflare', 'FastAPI + PostgreSQL + Redis backend'],
+      architecture:
+        'AFTERWORLD uses a lazy 3D room registry; the CREWWW room links to a separate live CREWWW app. CREWWW itself is a React/Vite storefront over FastAPI, PostgreSQL, Redis, Cloudflare, CI, and observability; no production modifications.',
+      fullPicture:
+        'One public creative world: entrance → CREWWW exhibition → original portal → real storefront. Original art + honest content; no fake merchandise, contact, or project claims.',
+      puzzlePieces: ['shell/router', 'room registry', 'Three.js scene', 'editorial dossier', 'golden portal', 'real CTA', 'loading/error fallback', 'reduced motion', 'audio opt-in', 'tests', 'measured performance', 'separate CREWWW app', 'CREWWW API', 'database/cache', 'deployment'],
+      scalingReadiness: 'Lazy rooms, next-room preload, no all-world load, `SceneBoundary`, no-WebGL fallback, disposal, no secrets, separate CREWWW services, CI, measured budgets. Scaling readiness not a measured capacity claim.',
+    },
   },
   {
     id: 'tidal',
     number: '02',
-    title: 'TIDAL',
-    subtitle: 'A submerged archive',
+    title: 'LEAGUE-OF-LEGENDS AI ASSISTANT',
+    subtitle: 'Original nostalgia for the rift.',
     year: '2026',
     role: 'Concept · design · development',
     summary:
-      'A hall beneath the waterline. Caustic light moves across suspended architecture while the camera descends through the second world.',
+      'Supplied project direction: a League-of-Legends-style AI assistant. Original nostalgic room; no Riot/League-of-Legends logo, champion, map, sound, copied UI, protected asset, fake AI capability, or fake URL. Real project details pending.',
     challenge:
       'Change the physics of the experience without losing legibility. Underwater scenes easily become murky, low-contrast, and heavy.',
     approach:
@@ -68,12 +100,12 @@ export const rooms: Room[] = [
   {
     id: 'circuit',
     number: '03',
-    title: 'CIRCUIT',
-    subtitle: 'A transmission in the rain',
+    title: 'METFLEX',
+    subtitle: 'A cinematic universe, not unlicensed streaming.',
     year: '2026',
     role: 'Concept · design · development',
     summary:
-      'A neon tower in wet concrete. Signal, weather, and electricity turn the third world into the fastest and most kinetic chapter.',
+      'Supplied project direction: a Metflex room. Original cinematic exhibition; no “every movie free,” no unlicensed streaming, no fake premium catalog, no protected film assets. Real licensed project URL/content pending.',
     challenge:
       'Raise the pulse without turning the room into a strobe. The glitch language had to stay within the three-flash limit and remain usable under reduced motion.',
     approach:

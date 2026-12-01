@@ -5,7 +5,7 @@ async function enterSilently(page: Page) {
   await expect(page.getByRole('heading', { name: 'AFTERWORLD' })).toBeVisible();
   await page.getByRole('button', { name: /Enter silently/i }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: 'CREW' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'LEAGUE-OF-LEGENDS AI ASSISTANT' })).toBeVisible();
   await expect(page.locator('canvas')).toBeVisible();
 }
 
@@ -27,12 +27,12 @@ test('gate → Room Index → all rooms → finale → replay, keyboard and hash
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
 
   await enterSilently(page);
-  await expect(page).toHaveURL(/#room-monolith$/);
+  await expect(page).toHaveURL(/#room-tidal$/);
   await expect.poll(() => page.evaluate(() => `${document.activeElement?.tagName}.${document.activeElement?.className}`)).toContain('room-panel');
 
-  await goRoom(page, 1, 'TIDAL');
+  await goRoom(page, 1, 'LEAGUE-OF-LEGENDS AI ASSISTANT');
   await expect(page).toHaveURL(/#room-tidal$/);
-  await goRoom(page, 2, 'CIRCUIT');
+  await goRoom(page, 2, 'METFLEX');
   await expect(page).toHaveURL(/#room-circuit$/);
   await goRoom(page, 3, 'BLOOM');
   await expect(page).toHaveURL(/#room-bloom$/);
@@ -67,13 +67,13 @@ test('direct hashes, refresh, back/forward, no horizontal overflow', async ({ pa
   await page.goto('/#room-tidal');
   await expect(page.getByRole('button', { name: /Enter silently/i })).toBeVisible();
   await page.getByRole('button', { name: /Enter silently/i }).click();
-  await expect(page.getByRole('heading', { name: 'TIDAL' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'LEAGUE-OF-LEGENDS AI ASSISTANT' })).toBeVisible();
   await expect(page).toHaveURL(/#room-tidal$/);
 
   await page.reload();
   await expect(page.getByRole('button', { name: /Enter silently/i })).toBeVisible();
   await page.getByRole('button', { name: /Enter silently/i }).click();
-  await expect(page.getByRole('heading', { name: 'TIDAL' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'LEAGUE-OF-LEGENDS AI ASSISTANT' })).toBeVisible();
 
   await page.goBack();
   await page.goForward();
@@ -93,6 +93,24 @@ test('direct hashes, refresh, back/forward, no horizontal overflow', async ({ pa
   }
 });
 
+test('hashchange navigates reliably', async ({ page }) => {
+  await enterSilently(page);
+  await page.evaluate(() => { window.location.hash = '#room-circuit'; });
+  await expect(page.getByRole('heading', { name: 'METFLEX' })).toBeVisible();
+  await expect(page).toHaveURL(/#room-circuit$/);
+});
+
+test('reduced motion preference persists across reload and no pixel verification implied', async ({ page }) => {
+  await enterSilently(page);
+  await page.locator('.topbar__index').click();
+  await page.locator('.index-dialog__motion').click();
+  await expect(page.locator('.app')).toHaveClass(/is-reduced/);
+  await page.keyboard.press('Escape');
+  await page.reload();
+  await page.getByRole('button', { name: /Enter silently/i }).click();
+  await expect(page.locator('.app')).toHaveClass(/is-reduced/);
+});
+
 test('no WebGL → usable static fallback, not a blank screen', async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
@@ -102,20 +120,41 @@ test('no WebGL → usable static fallback, not a blank screen', async ({ page })
     };
   });
 
-  await page.goto('/');
+  await page.goto('/#room-monolith');
   await page.getByRole('button', { name: /Enter silently/i }).click();
-  await expect(page.getByRole('heading', { name: 'CREW' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'CREWWW' })).toBeVisible();
   await expect(page.locator('.canvas-layer--fallback')).toBeVisible();
   await expect(page.locator('canvas')).toHaveCount(0);
   await expect(page.getByRole('button', { name: /Next room/i })).toBeVisible();
 });
 
+test('WebGL context loss shows nonblank fallback', async ({ page }) => {
+  await page.goto('/#room-monolith');
+  await page.getByRole('button', { name: /Enter silently/i }).click();
+  await expect(page.getByRole('heading', { name: 'CREWWW' })).toBeVisible();
+  await page.waitForSelector('canvas');
+  await page.waitForFunction(() => location.hash === '#room-monolith');
+  await page.waitForTimeout(200);
+  const lose = await page.evaluate(() => {
+    const canvas = document.querySelector('canvas');
+    const context = canvas?.getContext('webgl2');
+    const extension = context?.getExtension('WEBGL_lose_context');
+    extension?.loseContext();
+    return Boolean(extension);
+  });
+  test.skip(!lose, 'WEBGL_lose_context not available in this browser');
+  await expect(page.locator('.canvas-layer--fallback')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'CREWWW' })).toBeVisible();
+});
+
 test('CREW project link is real and explicit; no CREWWW auto-open', async ({ page }) => {
   const opened: string[] = [];
   page.on('popup', (popup) => opened.push(popup.url()));
-  await enterSilently(page);
+  await page.goto('/#room-monolith');
+  await page.getByRole('button', { name: /Enter silently/i }).click();
+  await expect(page.getByRole('heading', { name: 'CREWWW' })).toBeVisible();
   const origin = new URL(page.url()).origin;
-  const link = page.getByRole('link', { name: /Visit website/i });
+  const link = page.getByRole('link', { name: /Explore the experience|Visit website/i });
   if (await link.count()) {
     await expect(link).toHaveAttribute('href', /^https?:\/\//);
   }

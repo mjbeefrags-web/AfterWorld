@@ -67,10 +67,25 @@ export function RoomPanel({ activeRoom, onNext, onOpenIndex }: RoomPanelProps) {
         </section>
       </div>
 
+      {room.details ? (
+        <section className="room-panel__details" aria-label="Architecture and scaling">
+          <h3>Stack</h3>
+          <p>{room.details.stack.join(' · ')}</p>
+          <h3>Architecture</h3>
+          <p>{room.details.architecture}</p>
+          <h3>Full picture</h3>
+          <p>{room.details.fullPicture}</p>
+          <h3>Puzzle pieces</h3>
+          <ul>{room.details.puzzlePieces.map((piece) => <li key={piece}>{piece}</li>)}</ul>
+          <h3>Scaling readiness</h3>
+          <p>{room.details.scalingReadiness}</p>
+        </section>
+      ) : null}
+
       <div className="room-panel__actions">
         {room.websiteUrl ? (
-          <a className="btn btn--primary" href={room.websiteUrl}>
-            Visit website <span aria-hidden="true">→</span>
+          <a className="btn btn--primary" href={room.websiteUrl} rel="noopener noreferrer">
+            {room.websiteLabel ?? 'Visit website'} <span aria-hidden="true">→</span>
           </a>
         ) : (
           <button type="button" className="btn btn--disabled" disabled>

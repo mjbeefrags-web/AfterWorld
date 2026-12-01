@@ -8,9 +8,10 @@ import { SoundControl } from './components/SoundControl';
 import { RoomIndex } from './components/RoomIndex';
 import { useAmbientAudio } from './audio/useAmbientAudio';
 import { useExperience } from './store';
-import { displayIndex, roomById, rooms, type ActiveRoomId } from './content/rooms';
+import { DEFAULT_ROOM_ID, displayIndex, roomById, rooms, type ActiveRoomId } from './content/rooms';
 import { SceneBoundary } from './scene/SceneBoundary';
 import { CanvasFallback } from './scene/CanvasFallback';
+import { RoomTransition } from './scene/RoomTransition';
 import { nextWorld, preloadWorld } from './scene/worlds';
 
 // 3D engine is not part of the lightweight entrance shell.
@@ -104,7 +105,7 @@ export function App() {
 
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = () => setReducedMotion(media.matches);
+    const onChange = (event: MediaQueryListEvent) => setReducedMotion(event.matches);
     media.addEventListener('change', onChange);
     return () => media.removeEventListener('change', onChange);
   }, [setReducedMotion]);
@@ -119,7 +120,7 @@ export function App() {
       const viewportHeight = window.innerHeight;
       const sections = document.querySelectorAll<HTMLElement>('.journey-section');
 
-      let bestRoom: ActiveRoomId = 'monolith';
+      let bestRoom: ActiveRoomId = DEFAULT_ROOM_ID;
       let bestProgress = 0;
       let bestVisible = 0;
 
@@ -129,7 +130,7 @@ export function App() {
 
         if (visible > bestVisible) {
           bestVisible = visible;
-          bestRoom = (section.dataset.room as ActiveRoomId | undefined) ?? 'monolith';
+          bestRoom = (section.dataset.room as ActiveRoomId | undefined) ?? DEFAULT_ROOM_ID;
           const range = Math.max(1, rect.height - viewportHeight);
           bestProgress = Math.min(1, Math.max(0, -rect.top / range));
         }
@@ -206,13 +207,25 @@ export function App() {
     }
 
     window.setTimeout(() => {
-      const section = document.querySelector<HTMLElement>(`[data-room="${id}"]`);
+      const section = document.querySelector<HTMLElement>(`.journey-section[data-room="${id}"]`);
       if (!section) return;
       const range = Math.max(1, section.offsetHeight - window.innerHeight);
       const target = section.offsetTop + range * (id === 'finale' ? 0.08 : 0.18);
       window.scrollTo({ top: target, behavior: 'auto' });
     }, 90);
   }, []);
+
+  useEffect(() => {
+    if (!entered) return;
+
+    const onHashChange = () => {
+      const target = initialTargetFromHash();
+      if (target) goToRoom(target, { focus: true });
+    };
+
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [entered, goToRoom]);
 
   useEffect(() => {
     if (!entered || !pendingFocus.current) return;
@@ -240,6 +253,9 @@ export function App() {
     setEntered(true);
     setTransitioning(true);
     window.setTimeout(() => setTransitioning(false), reducedMotion ? 160 : 720);
+    if (!window.location.hash) {
+      goToRoom(DEFAULT_ROOM_ID, { focus: true });
+    }
     if (withSound) {
       void start();
     }
@@ -263,7 +279,7 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
     const state = useExperience.getState();
-    state.setActiveRoom('monolith', 0);
+    state.setActiveRoom(DEFAULT_ROOM_ID, 0);
     state.setJourneyProgress(0);
     state.setEntered(false);
   };
@@ -290,6 +306,7 @@ export function App() {
       <div className="vignette" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       <div className={`scene-wipe${transitioning ? ' is-active' : ''}`} aria-hidden="true" />
+      <RoomTransition activeRoom={activeRoom} transitioning={transitioning} reducedMotion={reducedMotion} />
 
       <div className="scroll-track" aria-hidden="true">
         {rooms.map((room) => (

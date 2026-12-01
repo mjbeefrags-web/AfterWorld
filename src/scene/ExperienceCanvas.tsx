@@ -1,4 +1,4 @@
-import { Component, useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { Component, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { PerformanceMonitor } from '@react-three/drei';
 import * as THREE from 'three';
@@ -11,7 +11,7 @@ const ATMOSPHERE: Record<
   ActiveRoomId,
   { background: string; fog: string; near: number; far: number }
 > = {
-  monolith: { background: '#07070a', fog: '#0b0908', near: 9, far: 38 },
+  monolith: { background: '#080512', fog: '#120b1d', near: 7, far: 42 },
   tidal: { background: '#031013', fog: '#06252a', near: 5, far: 26 },
   circuit: { background: '#07070b', fog: '#0b0b12', near: 6, far: 30 },
   bloom: { background: '#050d08', fog: '#08160d', near: 6, far: 28 },
@@ -168,6 +168,24 @@ interface ExperienceCanvasProps {
 
 export function ExperienceCanvas({ activeRoom, reducedMotion, entered }: ExperienceCanvasProps) {
   const webgl = useMemo(supportsWebGL, []);
+  const [contextLost, setContextLost] = useState(false);
+  const canvasElement = useRef<HTMLCanvasElement | null>(null);
+
+  const onContextLost = useCallback((event: Event) => {
+    event.preventDefault();
+    setContextLost(true);
+  }, []);
+
+  const onContextRestored = useCallback(() => {
+    setContextLost(false);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      canvasElement.current?.removeEventListener('webglcontextlost', onContextLost);
+      canvasElement.current?.removeEventListener('webglcontextrestored', onContextRestored);
+    };
+  }, [onContextLost, onContextRestored]);
 
   if (!webgl) {
     return <CanvasFallback activeRoom={activeRoom} />;
@@ -177,12 +195,17 @@ export function ExperienceCanvas({ activeRoom, reducedMotion, entered }: Experie
     <CanvasBoundary key={activeRoom} activeRoom={activeRoom}>
       <div className="canvas-layer" aria-hidden="true">
         <Canvas
+          shadows={activeRoom === 'monolith'}
           dpr={[1, 1.5]}
           gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
           camera={{ position: [0, 1.7, 8], fov: 42, near: 0.1, far: 90 }}
           onCreated={({ gl }) => {
             gl.toneMapping = THREE.ACESFilmicToneMapping;
             gl.toneMappingExposure = 1.18;
+            const canvas = gl.domElement;
+            canvasElement.current = canvas;
+            canvas.addEventListener('webglcontextlost', onContextLost);
+            canvas.addEventListener('webglcontextrestored', onContextRestored);
           }}
         >
           <QualityManager />
@@ -190,6 +213,7 @@ export function ExperienceCanvas({ activeRoom, reducedMotion, entered }: Experie
           <CameraRig activeRoom={activeRoom} entered={entered} reducedMotion={reducedMotion} />
           <World activeRoom={activeRoom} reducedMotion={reducedMotion} />
         </Canvas>
+        {contextLost ? <CanvasFallback activeRoom={activeRoom} /> : null}
       </div>
     </CanvasBoundary>
   );

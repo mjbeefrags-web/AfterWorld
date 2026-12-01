@@ -95,8 +95,182 @@ a {
   background: var(--ink);
 }
 
+.app[data-room="monolith"] {
+  --accent: #c7d978;
+  --accent-soft: rgba(199, 217, 120, 0.16);
+}
+
+/* Original psychedelic CREW treatment: slow color field, no flashing. */
+.app[data-room="monolith"] .room-panel {
+  width: min(29rem, calc(100vw - 12rem));
+  padding: clamp(1.45rem, 2.4vw, 2.25rem);
+  border-color: rgba(236, 229, 216, 0.14);
+  border-radius: 1rem;
+  box-shadow: 0 24px 70px rgba(2, 1, 5, 0.42);
+  line-height: 1.58;
+  backdrop-filter: blur(22px) saturate(112%);
+  -webkit-backdrop-filter: blur(22px) saturate(112%);
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(199, 217, 120, 0.08), transparent 55%),
+    radial-gradient(100% 90% at 100% 100%, rgba(217, 168, 255, 0.07), transparent 58%),
+    linear-gradient(180deg, rgba(5, 5, 9, 0.92), rgba(5, 5, 9, 0.78));
+}
+
+.app[data-room="monolith"] .room-panel__title {
+  color: var(--paper);
+  animation: crew-psychedelic-shadow 9s ease-in-out infinite;
+}
+
+.app[data-room="monolith"] .room-panel__eyebrow,
+.app[data-room="monolith"] .room-panel__subtitle {
+  color: var(--accent);
+}
+
+.app[data-room="monolith"] .room-panel__eyebrow {
+  letter-spacing: 0.28em;
+}
+
+.app[data-room="monolith"] .room-panel__subtitle {
+  margin-top: 0.75rem;
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+}
+
+.app[data-room="monolith"] .room-panel__summary {
+  margin-top: 1.35rem;
+  line-height: 1.78;
+}
+
+.app[data-room="monolith"] .room-panel__meta {
+  gap: 2rem;
+}
+
+.app[data-room="monolith"] .room-panel__meta dt,
+.app[data-room="monolith"] .room-panel__stack {
+  letter-spacing: 0.24em;
+}
+
+.app[data-room="monolith"] .room-panel__sections {
+  gap: 1.05rem;
+}
+
+.app[data-room="monolith"] .room-panel__sections p {
+  line-height: 1.72;
+}
+
+.app[data-room="monolith"] .room-panel__actions {
+  margin-top: 1.85rem;
+}
+
+.app[data-room="monolith"] .btn,
+.app[data-room="monolith"] .room-panel__next,
+.app[data-room="monolith"] .room-panel__index,
+.app[data-room="monolith"] .topbar__index {
+  transition:
+    color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    gap 240ms var(--ease-out);
+}
+
+.app[data-room="monolith"] .room-panel__next:hover,
+.app[data-room="monolith"] .room-panel__index:hover,
+.app[data-room="monolith"] .topbar__index:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* CREW 3D object click; preserve native page scrolling. */
+.app[data-room="monolith"] .canvas-layer {
+  pointer-events: auto;
+}
+
+.app[data-room="monolith"] .canvas-layer canvas {
+  touch-action: pan-y;
+}
+
+.app[data-room="monolith"] .scroll-track {
+  pointer-events: none;
+}
+
+.app[data-room="monolith"] .canvas-layer--fallback {
+  background:
+    radial-gradient(60% 45% at 50% 60%, rgba(199, 217, 120, 0.22), transparent 62%),
+    radial-gradient(45% 35% at 30% 45%, rgba(217, 168, 255, 0.14), transparent 65%),
+    linear-gradient(180deg, #100d0a 0%, #07070a 55%, #030304 100%);
+}
+
+@keyframes crew-psychedelic-shadow {
+  0%,
+  100% {
+    text-shadow:
+      0 0 0.35rem rgba(199, 217, 120, 0.12),
+      0.12rem 0 0 rgba(217, 168, 255, 0.16),
+      -0.12rem 0 0 rgba(242, 196, 90, 0.14);
+  }
+  50% {
+    text-shadow:
+      0 0 0.55rem rgba(199, 217, 120, 0.2),
+      -0.14rem 0 0 rgba(217, 168, 255, 0.24),
+      0.14rem 0 0 rgba(242, 196, 90, 0.22);
+  }
+}
+
+.app.is-reduced[data-room="monolith"] .room-panel__title {
+  animation: none;
+}
+
 .app[data-room="tidal"] {
   --accent: #63c7cf;
+  --accent-soft: rgba(99, 199, 207, 0.16);
+}
+
+/* Tidal main-room desktop editorial layer; no other rooms affected. */
+.app[data-room="tidal"] .room-panel {
+  width: min(29rem, calc(100vw - 12rem));
+  padding: clamp(1.45rem, 2.4vw, 2.25rem);
+  border-color: rgba(159, 234, 240, 0.16);
+  border-radius: 1rem;
+  box-shadow: 0 24px 70px rgba(1, 8, 10, 0.46);
+  line-height: 1.58;
+  backdrop-filter: blur(22px) saturate(112%);
+  -webkit-backdrop-filter: blur(22px) saturate(112%);
+}
+
+.app[data-room="tidal"] .room-panel__eyebrow {
+  letter-spacing: 0.28em;
+}
+
+.app[data-room="tidal"] .room-panel__subtitle {
+  margin-top: 0.75rem;
+  color: var(--accent);
+}
+
+.app[data-room="tidal"] .room-panel__summary {
+  margin-top: 1.35rem;
+  line-height: 1.78;
+}
+
+.app[data-room="tidal"] .room-panel__meta {
+  gap: 2rem;
+}
+
+.app[data-room="tidal"] .room-panel__sections {
+  gap: 1.05rem;
+}
+
+.app[data-room="tidal"] .room-panel__sections p {
+  line-height: 1.72;
+}
+
+.app[data-room="tidal"] .room-panel__actions {
+  margin-top: 1.85rem;
+}
+
+.app[data-room="tidal"] .room-panel__next:hover,
+.app[data-room="tidal"] .room-panel__index:hover,
+.app[data-room="tidal"] .topbar__index:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 .app[data-room="circuit"] {
@@ -235,6 +409,69 @@ a {
 
 .scene-wipe.is-active {
   opacity: 0.55;
+}
+
+/* Shared original transition; safe no-flash, no copied eye artwork. */
+.room-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 17;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgba(3, 1, 8, 0.82);
+  animation: room-transition-in 0.72s ease both;
+}
+
+.room-transition__black-hole {
+  position: absolute;
+  inset: -12%;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.98) 0 18%, rgba(75, 39, 125, 0.38) 38%, transparent 72%);
+}
+
+.room-transition__eye {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(34vw, 18rem);
+  aspect-ratio: 1.7;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #f2c45a 0 12%, #5d4593 28%, #05030a 58%, transparent 72%);
+  box-shadow: 0 0 4rem rgba(217, 168, 255, 0.28);
+}
+
+.room-transition__pupil {
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000, #140b1d 72%);
+}
+
+.room-transition__rings {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(242, 196, 90, 0.28);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  top: 50%;
+  bottom: auto;
+  height: 44vw;
+  max-height: 24rem;
+}
+
+.room-transition--tidal .room-transition__eye { filter: hue-rotate(55deg); }
+.room-transition--circuit .room-transition__eye { filter: hue-rotate(110deg); }
+.room-transition--bloom .room-transition__eye { filter: hue-rotate(150deg); }
+.room-transition--finale .room-transition__eye { filter: hue-rotate(190deg); }
+
+.room-transition.is-reduced {
+  animation-duration: 0.01ms !important;
+}
+
+@keyframes room-transition-in {
+  from { opacity: 0; transform: scale(1.04); }
+  50% { opacity: 1; }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .scroll-track {
@@ -818,6 +1055,34 @@ a {
   font-size: 0.7813rem;
   line-height: 1.68;
   color: rgba(236, 229, 216, 0.7);
+}
+
+.room-panel__details {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.room-panel__details h3 {
+  margin: 0.85rem 0 0.25rem;
+  font-size: 0.5rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.room-panel__details p,
+.room-panel__details li {
+  font-size: 0.7188rem;
+  line-height: 1.62;
+  color: rgba(236, 229, 216, 0.72);
+}
+
+.room-panel__details ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding-left: 1rem;
 }
 
 .room-panel__actions {
