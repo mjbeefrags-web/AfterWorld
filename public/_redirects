@@ -1,3 +1,0 @@
-# SPA / deep-link fallback for conventional static hosts and Cloudflare Pages.
-# Real files are served first; unknown room hashes fall back to the app shell.
-/*    /index.html   200

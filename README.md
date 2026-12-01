@@ -73,7 +73,7 @@ tests/                    Playwright regression journey
 
 ## Static deployment
 
-`npm run build` emits **`dist/`**. No SPA backend is required; deep links need host history fallback to `index.html`. Preserve hashed assets. `public/_redirects` and `public/_headers` are included for static hosts that support them. **Cloudflare Pages** deployment is separate; do not use this repository to modify CREWWW. No production URL is claimed until tested.
+`npm run build` emits **`dist/`**. No SPA backend is required; current deep links are **`#room-*` / `#finale` hash routes**. Preserve hashed assets. Cloudflare Pages project `afterworld` is used; `public/_headers` provides security/caching where supported. **Cloudflare Pages** deployment is separate; do not use this repository to modify CREWWW. Production tested at `https://afterworld-et7.pages.dev`.
 
 ## Agent/local files
 
